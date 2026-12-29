@@ -1,0 +1,59 @@
+{
+  "eos_id": "eos9p4a",
+  "slug": "deep-dl",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "A language model trained only on drugs: there are no negatives, and the score is not a fitted label. It was first pretrained on 10 million PubChem molecules that were never released, then fine-tuned on the 2,833 stored drugs.",
+  "licence_note": "Lee et al. released the WorldDrug list in their GitHub repository, which has no licence file. The licence recorded is that of the article. The paper does not say where the WorldDrug structures come from; the first author says on GitHub (DeepDL issue 1) that they come from ZINC15.",
+  "label_origin": "membership",
+  "negatives": "none",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "druglikeness_score",
+      "status": "extracted",
+      "file": "data/druglikeness_score.csv",
+      "n_rows": 2833,
+      "n_positives": 2833,
+      "label_type": "binary",
+      "label_rule": "1 = known drug in the authors' WorldDrug list; the model was trained on these molecules only, with no negative class",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/SeonghwanSeo/DeepDL/blob/73c765cae76f07e98bd1b17bc4fef38b2da51fb7/data/train/worlddrug.smi",
+      "source_key": "all lines",
+      "dataset_url": "https://github.com/SeonghwanSeo/DeepDL",
+      "data_license": "CC-BY-3.0",
+      "data_license_source": "https://doi.org/10.1039/D1SC05248A",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "model/checkpoints/save.pt is the same git blob (4f6d4dfe) as DeepDL test/result/rnn_pubchem_worlddrug/save.pt, whose config.yaml names data/train/worlddrug.smi and the PubChem-pretrained weights to start from; paper (doi 10.1039/D1SC05248A) for the 2,833 drugs and the pretraining.",
+      "note": "The score is 100 plus the log-likelihood of the SMILES, with a floor of 0. The authors removed WorldDrug molecules with a Tanimoto similarity of 0.8 or higher to any FDA-approved drug, and used the FDA set (data/test/fda.smi, 1,489) as test set; the investigation set of DrugBank (1,792) is also test data. The ChEMBL, ZINC15 and GDB17 files in data/train belong to the authors' graph classifier, not to this model. In each epoch the model saw one randomly chosen stereoisomer of each molecule. n_unparseable_smiles counted with RDKit 2024.03.6."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "PubChem pretraining sample",
+      "status": "unreleased",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "PubChem, random sample of 10 million molecules (release not stated)",
+      "reason_code": "not_released",
+      "reason": "The authors did not upload their sample. Their README gives the PubChem CID-SMILES download and the filtering steps, but the random draw and the release cannot be rebuilt.",
+      "label_origin": "none",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "evidence": "DeepDL README.md; test/result/rnn_pubchem/config.yaml and output.log (10,000,000 training molecules); paper (doi 10.1039/D1SC05248A).",
+      "confidence": "high",
+      "note": "The recurrent network was pretrained on this sample for 100 epochs and then fine-tuned on the WorldDrug set. The authors kept molecules readable by RDKit, shorter than 100 characters and with a single fragment."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
