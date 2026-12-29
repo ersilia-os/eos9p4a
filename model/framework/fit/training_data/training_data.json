@@ -6,7 +6,7 @@
   "ml_task": "classification",
   "status": "partial",
   "caveat": "A language model trained only on drugs: there are no negatives, and the score is not a fitted label. It was first pretrained on 10 million PubChem molecules that were never released, then fine-tuned on the 2,833 stored drugs.",
-  "licence_note": "Lee et al. released the WorldDrug list in their GitHub repository, which has no licence file. The licence recorded is that of the article. The paper does not say where the WorldDrug structures come from.",
+  "licence_note": "Lee et al. released the WorldDrug list in their GitHub repository, which has no licence file. The licence recorded is that of the article. The paper does not say where the WorldDrug structures come from; the first author says on GitHub (DeepDL issue 1) that they come from ZINC15.",
   "label_origin": "membership",
   "negatives": "none",
   "training_subset": "full",
